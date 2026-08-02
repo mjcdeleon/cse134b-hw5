@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  {% include "head.njk" %}
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  {% include "header.njk" %}
+
+  <main id="main">
+    {{ content | safe }}
+  </main>
+
+  {% include "footer.njk" %}
+
+  {# Enhancement scripts: deferred ES modules, loaded on every page.
+     They add the theme override control and the pokemon-card element.
+     The site is fully usable if these never load. #}
+  <script type="module" src="/assets/js/theme.js"></script>
+  <script type="module" src="/assets/js/pokemon-card.js"></script>
+</body>
+</html>

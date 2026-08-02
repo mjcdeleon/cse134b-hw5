@@ -1,0 +1,11 @@
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+{# Per-page title and description come from front matter, not repeated boilerplate. #}
+<title>{{ title }} | {{ site.title }}</title>
+<meta name="description" content="{{ description }}">
+
+{# Anti-flash theme script: must run BEFORE first paint, so it is a small
+   render-blocking external classic script (see README "Flash of theme"). #}
+<script src="/assets/js/theme-init.js"></script>
+
+<link rel="stylesheet" href="/assets/css/site.css">

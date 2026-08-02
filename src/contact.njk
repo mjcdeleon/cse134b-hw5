@@ -1,0 +1,40 @@
+---
+layout: base.njk
+section: contact
+title: "Contact"
+description: "Get in touch with Macylene De Leon."
+permalink: "/contact/"
+---
+<h1>Say hello</h1>
+<p>Whether it's about a project, a class, or something else, I'd love to hear from you!</p>
+
+{# Native constraint validation only — required, type, minlength. This works
+   with no JavaScript; the browser blocks submit and reports problems itself.
+   CSS gives feedback via :user-invalid. #}
+<form action="#" method="post" class="contact-form">
+  <fieldset>
+    <legend>Your info</legend>
+    <p>
+      <label for="name">Name</label>
+      <input type="text" id="name" name="name" autocomplete="name" required minlength="2">
+    </p>
+    <p>
+      <label for="email">Email</label>
+      <input type="email" id="email" name="email" autocomplete="email" required>
+    </p>
+  </fieldset>
+
+  <fieldset>
+    <legend>Your message</legend>
+    <p>
+      <label for="topic">Topic</label>
+      <input type="text" id="topic" name="topic" required>
+    </p>
+    <p>
+      <label for="message">Message</label>
+      <textarea id="message" name="message" rows="6" required minlength="10"></textarea>
+    </p>
+  </fieldset>
+
+  <button type="submit">Send message</button>
+</form>

@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 270" role="img" aria-label="Academic tracker mockup">
+  <rect width="480" height="270" fill="#f3e8ff"/>
+  <rect x="24" y="24" width="432" height="222" rx="12" fill="#ffffff" stroke="#7c3aed" stroke-width="2"/>
+  <text x="240" y="145" font-family="system-ui, sans-serif" font-size="26" fill="#4c1d95" text-anchor="middle">Academic Tracker</text>
+</svg>

@@ -1,0 +1,15 @@
+<header class="site-header">
+  <a class="site-title" href="/">{{ site.title }}</a>
+  <p class="tagline">{{ site.tagline }}</p>
+  <nav aria-label="Primary">
+    <ul>
+      {%- for item in site.nav %}
+      <li>
+        {# Mark the current page for both CSS and assistive tech. `section`
+           is set per page in front matter and matched to the nav key. #}
+        <a href="{{ item.url }}"{% if section == item.key %} aria-current="page"{% endif %}>{{ item.label }}</a>
+      </li>
+      {%- endfor %}
+    </ul>
+  </nav>
+</header>

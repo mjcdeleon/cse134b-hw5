@@ -1,0 +1,24 @@
+---
+layout: base.njk
+section: projects
+title: "Projects"
+description: "Coursework and group projects by Macylene De Leon, including a VR racing game and an academic tracker."
+permalink: "/projects/"
+---
+<h1>Coursework &amp; Group Projects</h1>
+<p>Here are some recent projects I've worked on. Each links to its own page.</p>
+
+<ul class="project-list">
+  {%- for project in collections.projectsSorted %}
+  <li>
+    <article>
+      <h2><a href="{{ project.url }}">{{ project.data.title }}</a></h2>
+      <p class="course">{{ project.data.course }}</p>
+      <p>{{ project.data.blurb }}</p>
+      <p class="tags">
+        {%- for s in project.data.skills %}<skill-tag>{{ s }}</skill-tag>{% endfor %}
+      </p>
+    </article>
+  </li>
+  {%- endfor %}
+</ul>

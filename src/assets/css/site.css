@@ -1,0 +1,298 @@
+/* ---------------------------------------------------------------------------
+   Design tokens. Light is the default. Dark is applied two ways:
+   1. Automatically, when the OS prefers dark AND the user has set no override
+      (:root:not([data-theme])) — this is the no-JavaScript baseline.
+   2. Explicitly, when the theme picker sets [data-theme="dark"] on <html>.
+   [data-theme="light"] needs no rules: having the attribute opts out of the
+   media query below, so the light defaults win.
+--------------------------------------------------------------------------- */
+:root {
+  color-scheme: light dark;
+  --bg: #ffffff;
+  --fg: #1a1a1a;
+  --muted: #555a63;
+  --border: #e0e0e6;
+  --accent: #7c3aed;
+  --accent-bg: #f3e8ff;
+  --accent-fg: #4c1d95;
+  --link: #6d28d9;
+
+  --maxw: 44rem;
+  --gap: 1rem;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme]) {
+    --bg: #14121a;
+    --fg: #ececf1;
+    --muted: #a9a4b8;
+    --border: #332c44;
+    --accent: #a78bfa;
+    --accent-bg: #241b38;
+    --accent-fg: #ded4ff;
+    --link: #c4b5fd;
+  }
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #14121a;
+  --fg: #ececf1;
+  --muted: #a9a4b8;
+  --border: #332c44;
+  --accent: #a78bfa;
+  --accent-bg: #241b38;
+  --accent-fg: #ded4ff;
+  --link: #c4b5fd;
+}
+
+:root[data-theme="light"] {
+  color-scheme: light;
+}
+
+/* --------------------------------------------------------------------------- */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  line-height: 1.6;
+  color: var(--fg);
+  background: var(--bg);
+}
+
+main {
+  max-width: var(--maxw);
+  margin: 0 auto;
+  padding: 1.5rem 1rem 3rem;
+}
+
+h1,
+h2,
+h3 {
+  line-height: 1.25;
+}
+
+a {
+  color: var(--link);
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+}
+
+/* Visible keyboard focus everywhere. */
+:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* Skip link: hidden until focused. */
+.skip-link {
+  position: absolute;
+  left: -999px;
+  top: 0;
+  background: var(--bg);
+  color: var(--fg);
+  padding: 0.5rem 0.75rem;
+  border: 1px solid var(--border);
+}
+.skip-link:focus {
+  left: 0.5rem;
+  top: 0.5rem;
+  z-index: 10;
+}
+
+/* Header + nav */
+.site-header {
+  border-bottom: 1px solid var(--border);
+  padding: 1rem;
+  max-width: var(--maxw);
+  margin: 0 auto;
+}
+.site-title {
+  font-size: 1.4rem;
+  font-weight: 700;
+  text-decoration: none;
+  color: var(--fg);
+}
+.tagline {
+  margin: 0.25rem 0 0.75rem;
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+.site-header nav ul {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1rem;
+  margin: 0;
+  padding: 0;
+}
+.site-header nav a[aria-current="page"] {
+  font-weight: 700;
+  text-decoration: underline;
+}
+
+/* Footer */
+.site-footer {
+  border-top: 1px solid var(--border);
+  max-width: var(--maxw);
+  margin: 2rem auto 0;
+  padding: 1rem;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+/* skill-tag: an unregistered custom element used purely as a styling hook. */
+skill-tag {
+  display: inline-block;
+  border: 1px solid var(--accent);
+  border-radius: 12px;
+  padding: 2px 10px;
+  margin: 2px;
+  background: var(--accent-bg);
+  color: var(--accent-fg);
+  font-family: ui-monospace, monospace;
+  font-size: 0.9rem;
+}
+.tags {
+  margin: 0.5rem 0;
+}
+
+.avatar {
+  border: 1px solid var(--border);
+  border-radius: 6px;
+}
+
+/* Lists that are really card grids */
+.project-list,
+.skill-cards {
+  list-style: none;
+  padding: 0;
+  display: grid;
+  gap: var(--gap);
+}
+.project-list article,
+.skill-cards li {
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 1rem;
+}
+.course {
+  color: var(--muted);
+  font-size: 0.9rem;
+  margin: 0.15rem 0 0.5rem;
+}
+
+.lang-list {
+  list-style: none;
+  padding: 0;
+}
+.lang-list li {
+  margin-bottom: 0.75rem;
+}
+.lang-list label {
+  display: block;
+}
+progress {
+  width: 100%;
+  max-width: 20rem;
+}
+
+/* Contact form + native validation feedback */
+.contact-form fieldset {
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  margin-bottom: 1rem;
+}
+.contact-form label {
+  display: block;
+  margin-bottom: 0.25rem;
+  font-weight: 600;
+}
+.contact-form input,
+.contact-form textarea {
+  width: 100%;
+  max-width: 28rem;
+  padding: 0.4rem 0.5rem;
+  font: inherit;
+  color: var(--fg);
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+}
+.contact-form input:user-invalid,
+.contact-form textarea:user-invalid {
+  border-color: #c0392b;
+  outline-color: #c0392b;
+}
+.contact-form input:user-valid,
+.contact-form textarea:user-valid {
+  border-color: #2e7d32;
+}
+button[type="submit"] {
+  font: inherit;
+  padding: 0.5rem 1rem;
+  color: #fff;
+  background: var(--accent);
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+/* Theme picker control (built by theme.js; empty until then) */
+.theme-picker {
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 0.5rem 0.75rem;
+  margin-top: 1rem;
+}
+.theme-picker legend {
+  font-weight: 600;
+}
+.theme-picker label {
+  margin-right: 0.75rem;
+}
+
+/* pokemon-card: state-driven styling via the reflected data-state attribute */
+pokemon-card {
+  display: block;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 1rem;
+  margin-top: 0.5rem;
+}
+pokemon-card[data-state="loading"] .pc-status {
+  color: var(--muted);
+}
+pokemon-card[data-state="error"] .pc-status {
+  color: #c0392b;
+}
+.pc-figure {
+  margin: 0;
+  text-align: center;
+}
+.pc-name {
+  text-transform: capitalize;
+}
+.pc-types {
+  list-style: none;
+  display: flex;
+  gap: 0.5rem;
+  padding: 0;
+  flex-wrap: wrap;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation: none !important;
+    transition: none !important;
+  }
+}

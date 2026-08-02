@@ -1,0 +1,46 @@
+---
+layout: base.njk
+section: home
+title: "Home"
+description: "Portfolio of Macylene Joyce Catanduanes De Leon, a UC San Diego computer science student."
+---
+<section>
+  <img class="avatar" src="/assets/img/helloworld.jpg" alt="Hello World print screenshot" width="240" height="180">
+
+  <h1>Hello, World! I'm Macy!</h1>
+
+  <p>
+    Hello, everyone! I'm Macylene, or just Macy, and I'm a current undergraduate at
+    UC San Diego studying computer science. This portfolio is here for you to view
+    some projects I've done recently and throughout my career. My main interests lean
+    toward VR development, though I have some other projects too. I hope to work well
+    with everyone who views this page!
+  </p>
+
+  <p>I mainly work in:</p>
+  <p class="tags">
+    <skill-tag>Python</skill-tag>
+    <skill-tag>JavaScript</skill-tag>
+    <skill-tag>C++</skill-tag>
+    <skill-tag>VR Development</skill-tag>
+  </p>
+</section>
+
+<section aria-labelledby="featured-heading">
+  <h2 id="featured-heading">Featured Pokémon</h2>
+  <p>A little easter egg — live data pulled from PokéAPI when JavaScript is on.</p>
+
+  {# The element renders live data when JS runs. The content between the tags is
+     meaningful fallback shown when JS is off or the element fails to upgrade. #}
+  <pokemon-card pokemon="piplup">
+    <p>
+      My favorite starter is <strong>Piplup</strong>. Enable JavaScript to see its
+      live stats, or read about it on
+      <a href="https://pokeapi.co/">PokéAPI</a>.
+    </p>
+  </pokemon-card>
+
+  <noscript>
+    <p>The Pokémon card needs JavaScript. Data by <a href="https://pokeapi.co/">PokéAPI</a>.</p>
+  </noscript>
+</section>

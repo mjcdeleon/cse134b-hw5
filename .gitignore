@@ -1,0 +1,13 @@
+# build output — generated from source, never committed
+_site/
+
+# dependencies
+node_modules/
+
+# environment / secrets (none shipped to client)
+.env
+.env.*
+
+# os / editor noise
+.DS_Store
+Thumbs.db

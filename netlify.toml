@@ -1,0 +1,8 @@
+# Netlify builds on every push. We commit source only; Netlify runs the build
+# and publishes the generated _site directory. No hand-uploaded output.
+[build]
+  command = "npm run build"
+  publish = "_site"
+
+[build.environment]
+  NODE_VERSION = "20"
